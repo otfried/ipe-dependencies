@@ -1,0 +1,42 @@
+name: Build dependencies for Ipe on Windows
+on:
+  push:
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    env:
+      IPECROSS: x86_64
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+      - name: Install compiler
+        run: sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 mingw-w64-tools meson
+      - name: Setup
+        run: make -C windows setup
+      - name: Compile zlib
+        run: make -C windows zlib
+      - name: Compile libpng
+        run: make -C windows libpng
+      - name: Compile Freetype
+        run: make -C windows freetype
+      - name: Compile Cairo
+        run: make -C windows cairo
+      - name: Compile lua
+        run: make -C windows lua
+      - name: Compile libspiro
+        run: make -C windows spiro
+      - name: Compile qhull
+        run: make -C windows qhull
+      - name: Compile GSL
+        run: make -C windows gsl
+      - name: View result
+        run: ls -R windows/mingwlibs-x86_64
+      - name: Create archive
+        run: cd windows && tar czvf mingwlibs-x86_64.tar.gz mingwlibs-x86_64
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: mingwlibs-x86_64
+          path: mingwlibs-x86_64.tar.gz
+          retention-days: 2
+      - run: 'echo "Status ${{ job.status }}"'
