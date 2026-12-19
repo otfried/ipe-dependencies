@@ -80,6 +80,49 @@ Archive the libraries and store them safely.
 tar czvf mingwlibs-x86_64.tar.gz mingwlibs-x86_64
 ```
 
+## MacOS
+
+On a MacOS computer with Apple silicon, install homebrew using
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Add to your path and install `pkg-config` and `meson` using homebrew:
+```
+export PATH="$PATH:/opt/homebrew/bin"
+brew update
+brew install pkg-config
+brew install meson
+```
+
+Clone this repository:
+```
+git clone https://github.com/otfried/ipe-dependencies.git
+```
+
+Select the right target, e.g.
+```
+export OSXTARGET="-mmacosx-version-min=11.00 -target arm64-apple-macos11"
+```
+
+Then compile all libraries one by one:
+```
+cd macos
+make setup
+make libpng
+make freetype
+make pixman
+make cairo
+make lua
+make spiro
+make qhull
+make gsl
+```
+
+Archive the libraries and store them safely.
+```
+tar czvf osxlibs-arm.tar.gz osxlibs
+```
 
 ## Notes
 

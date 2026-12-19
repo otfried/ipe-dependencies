@@ -1,0 +1,44 @@
+name: Build dependencies for Ipe on MacOS with Intel processor
+on:
+  push:
+    paths:
+      - '.github/workflows/macos-intel.yml'
+      - 'macos/**'
+      - 'pkg/**'
+jobs:
+  Build:
+    runs-on: macos-26-intel
+    env:
+      OSXTARGET: -mmacosx-version-min=11.00 -target x86_64-apple-macos11
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+      - name: Install meson
+        run: brew install meson
+      - name: Setup
+        run: make -C macos setup
+      - name: Compile libpng
+        run: make -C macos libpng
+      - name: Compile Freetype
+        run: make -C macos freetype
+      - name: Compile Cairo
+        run: make -C macos cairo
+      - name: Compile lua
+        run: make -C macos lua
+      - name: Compile libspiro
+        run: make -C macos spiro
+      - name: Compile qhull
+        run: make -C macos qhull
+      - name: Compile GSL
+        run: make -C macos gsl
+      - name: View result
+        run: ls -R macos/osxlibs
+      - name: Create archive
+        run: cd macos && tar czvf ../osxlibs-intel.tar.gz osxlibs
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: osxlibs-intel
+          path: osxlibs-intel.tar.gz
+          retention-days: 2
+      - run: 'echo "Status ${{ job.status }}"'

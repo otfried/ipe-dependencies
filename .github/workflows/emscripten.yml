@@ -1,6 +1,10 @@
 name: Build web assembly dependencies for Ipe Web and VS Code extension
 on:
   push:
+    paths:
+      - '.github/workflows/emscripten.yml'
+      - 'wasm/**'
+      - 'pkg/**'
 jobs:
   Build:
     runs-on: ubuntu-latest

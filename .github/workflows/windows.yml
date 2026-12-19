@@ -1,6 +1,10 @@
 name: Build dependencies for Ipe on Windows
 on:
   push:
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'windows/**'
+      - 'pkg/**'
 jobs:
   Build:
     runs-on: ubuntu-latest
@@ -32,7 +36,7 @@ jobs:
       - name: View result
         run: ls -R windows/mingwlibs-x86_64
       - name: Create archive
-        run: cd windows && tar czvf mingwlibs-x86_64.tar.gz mingwlibs-x86_64
+        run: cd windows && tar czvf ../mingwlibs-x86_64.tar.gz mingwlibs-x86_64
       - name: Upload result
         uses: actions/upload-artifact@v4
         with:
